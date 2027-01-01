@@ -1,0 +1,5 @@
+# The Missing Semester of Your CS Education (MIT IAP 2026)
+
+These are nine original lecture-source Markdown files from the locally saved 2026 edition, reproduced without changing their bytes. Original authors: Anish Athalye, Jon Gjengset, Jose Javier Gonzalez, and contributors. See the [course site](https://missing.csail.mit.edu/2026/), [upstream repository](https://github.com/missing-semester/missing-semester), and [upstream license](upstream-license.md).
+
+The course content is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). The saved [attribution notice](LICENSE) is retained from the GNU Info adaptation; that adaptation itself is available at [missing-semester-2026-info](https://github.com/tbols2721/missing-semester-2026-info). This directory contains the source Markdown, not the generated manual or adaptation. Code snippets are read-only teaching examples, not scripts to execute automatically. Website-relative links and media refer to the upstream course. No endorsement is implied.
