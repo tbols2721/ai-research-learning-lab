@@ -5,6 +5,7 @@ The workflow checks tracked UTF-8 first-party text selected by explicit paths:
 - `foundations/`
 - `spark-research-course/`
 - `README.md`
+- `PIPELINE.md`
 - `SOURCES.md`
 - `MATERIALS.tsv`
 It parses Python AST, JSON/notebook structure, TOML and shell syntax; recognizes
