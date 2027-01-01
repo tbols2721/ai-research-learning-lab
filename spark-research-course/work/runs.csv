@@ -1,0 +1,12 @@
+run,step,loss
+beta,0,3.0
+alpha,0,2.5
+alpha,1,0
+beta,1,
+beta,2,1
+gamma,0,NaN
+gamma,1,inf
+,2,9
+alpha,broken,8
+beta,3,0.5,extra
+delta,0,1.5

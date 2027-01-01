@@ -1,0 +1,25 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "system": "Linux",
+  "machine": "x86_64",
+  "device": "cpu",
+  "dtype": "float64",
+  "rng": "np.random.default_rng([seed, width])",
+  "widths": [
+    8,
+    32,
+    128,
+    512
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "queries": 256,
+  "keys": 64,
+  "chunk": 16
+}

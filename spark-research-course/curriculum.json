@@ -1,0 +1,1060 @@
+[
+  {
+    "module": 1,
+    "title": "Python and arithmetic",
+    "objective": "Write a tested program that measures how far predictions are from their targets.",
+    "read": "CS50P 0-3  /  OpenStax 1.1-1.5",
+    "ai": "Ask a tutor to explain one concept or traceback at a time. Write each function and test yourself. Disable autocomplete for the first pass.",
+    "pass": "Start with a blank file. Implement paired mean squared error in 25 minutes. Reject empty and unequal inputs. Explain why negative errors cannot cancel.",
+    "lab": "guides/month_one.md and guides/foundations.md",
+    "weeks": [
+      {
+        "number": 1,
+        "title": "Numbers and names",
+        "learn": "Read and run a short script. Trace integers, floats, signs, parentheses, division and return values.",
+        "build": "Compute the duration of 3 runs at 25 minutes each. Write hours(runs, minutes) and squared_error(pred, target).",
+        "verify": "Check 1.25 hours, an exact prediction and a negative error. Explain the difference between print and return.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 1"
+      },
+      {
+        "number": 2,
+        "title": "Decisions and loops",
+        "learn": "Trace if, for, range, counters and comparisons. Work out a fraction and a percentage by hand.",
+        "build": "Count scores at or above a threshold. Loop over a list to compute its arithmetic mean without sum.",
+        "verify": "Try the boundary itself, one item and an empty list. Raise ValueError when the mean is undefined.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 2"
+      },
+      {
+        "number": 3,
+        "title": "Functions and pairs",
+        "learn": "Learn list indexing, argument order, zip and exceptions. Match two predictions to two target values.",
+        "build": "Write mse(pred, target) without NumPy. Validate lengths before pairing. Write a separate test for each rule.",
+        "verify": "For predictions [1, 4] and targets [2, 2], expect 2.5. Swap in perfect predictions. Verify zero.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 3"
+      },
+      {
+        "number": 4,
+        "title": "Test and explain",
+        "learn": "Read a traceback from the final line up. Distinguish a syntax error, a runtime error and a wrong result.",
+        "build": "Write four assertions, break the denominator deliberately, locate the failing test and repair the function.",
+        "verify": "Explain why zip alone can hide missing data. Commit the program, tests and one paragraph on the bug.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 4"
+      }
+    ],
+    "practice": {
+      "title": "Why square an error?",
+      "prompt": "One prediction is two units high. The other is two units low. Would a zero average error be good news? Work with predictions [5, 1] and targets [3, 3].",
+      "math": "errors = [5 - 3, 1 - 3] = [2, -2]|mean error = 0     mean squared error = (4 + 4) / 2 = 4",
+      "why": "A prediction is a model output. A target is the value you want. Squaring each difference before averaging makes errors in opposite directions count. Squared error has squared units.",
+      "bug": "Change the code to square the mean error. Both versions give zero for perfect predictions. Use the two points above to tell them apart. Add a test that fails when lengths differ.",
+      "harder": "Write mean absolute error without looking at your first function. For the same two predictions, expect 2. Which score changes more when a single error doubles?",
+      "save": "Keep your five functions, four tests and a short note about cancellation. After two days, recreate the loss from a blank file with new inputs.",
+      "cmd": [
+        "python3 study.py 1",
+        "python3 check.py 1",
+        "python3 check.py 4"
+      ],
+      "guide": "guides/foundations.md",
+      "oral": "How could a function display the right answer but return the wrong value to its caller?"
+    }
+  },
+  {
+    "module": 2,
+    "title": "Programs, data and algebra",
+    "objective": "Turn a small experiment log into an auditable summary using the Python standard library.",
+    "read": "CS50P 4-6, 8  /  OpenStax 2, 3, 6",
+    "ai": "Request counterexamples after your tests pass. You own the file parser, error policy, unit tests and every algebraic step.",
+    "pass": "Read a new CSV with one malformed row. Produce an accurate grouped summary and an explicit rejection count. Reproduce it from a fresh directory.",
+    "lab": "guides/foundations.md",
+    "weeks": [
+      {
+        "number": 5,
+        "title": "Functions as equations",
+        "learn": "Plot a line on paper. Solve y = wx + b for x. Distinguish a variable, parameter and observation.",
+        "build": "Write a forward and inverse linear map. Make a table of model sizes and powers of two. Use log base 2 to recover exponents.",
+        "verify": "Round-trip three inputs including negative x. Explain why a zero slope prevents an inverse.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 5"
+      },
+      {
+        "number": 6,
+        "title": "Records and files",
+        "learn": "Learn strings, dictionaries, CSV headers, context managers, file paths and missing values.",
+        "build": "Make a CSV with run, step and loss. Parse it, count rejected rows and group losses by run. Use the kit fixture.",
+        "verify": "Keep a genuine zero. Reject missing and nonfinite loss. Inspect one malformed line and report its line number.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 6"
+      },
+      {
+        "number": 7,
+        "title": "Tests and complexity",
+        "learn": "Study list searches, dictionary counts, sorting, running totals and how memory grows with input size.",
+        "build": "Count token frequencies twice, first by repeated search, then in one pass. Test equality and time both on three input sizes.",
+        "verify": "Predict the growth of work before timing. Explain why doubling a tiny input may produce noisy ratios.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 7"
+      },
+      {
+        "number": 8,
+        "title": "A reproducible command",
+        "learn": "Study imports, main guards, arguments, exit codes, Git diffs and repeatable tests.",
+        "build": "Build a command that accepts a CSV path and emits sorted means by run. Put pure calculations in functions and add tests.",
+        "verify": "Run it twice on the same file. Compare outputs byte for byte. Verify a missing file yields a clear error.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 8"
+      }
+    ],
+    "practice": {
+      "title": "Can you trust an experiment log?",
+      "prompt": "Read work/runs.csv as if it were a record of training. Keep a loss of zero. Reject an empty value or a value that cannot be used in a finite mean. Count the rejected lines.",
+      "math": "alpha = (2.5 + 0) / 2 = 1.25|beta  = (3 + 1) / 2 = 2      delta = 1.5",
+      "why": "Your parser accepts five data rows and rejects six. Put the sorted result on standard output and the rejection count on standard error. A script can then read the table without seeing status messages.",
+      "bug": "Try a filter that keeps a value only when it is true. It drops the valid zero and changes the answer for alpha to 2.5. Add a second test for a run name that contains a comma.",
+      "harder": "Process a file that is too large to keep in memory. Store the running sum and count for each run. Explain why the storage now depends mainly on the number of distinct runs.",
+      "save": "Keep one valid and one malformed file, the command, a sample output and a test that fails if the script drops zero. Document the expected return codes.",
+      "cmd": [
+        "python3 check.py 6",
+        "python3 check.py 8",
+        "python3 work/foundations.py work/runs.csv"
+      ],
+      "guide": "guides/foundations.md",
+      "oral": "What changes if one run has ten times as many rows as another and you need one overall loss?"
+    }
+  },
+  {
+    "module": 3,
+    "title": "Vectors and matrices",
+    "objective": "Derive a batch of predictions and verify a loop implementation against NumPy.",
+    "read": "MML 2-3  /  MIT 18.06 units I-II  /  NumPy basics",
+    "ai": "Ask for shape puzzles after drawing each array on paper. Write the loops first. Use NumPy as an independent check.",
+    "pass": "Multiply a 2 by 3 matrix by a 3 by 2 matrix on paper. Implement it with loops. Match NumPy within 1e-10 in float64 and reject incompatible shapes.",
+    "lab": "addons/num/README.md",
+    "weeks": [
+      {
+        "number": 9,
+        "title": "Vectors and similarity",
+        "learn": "Study coordinates, length, dot product, perpendicularity and cosine similarity. Draw two arrows.",
+        "build": "Implement dot and Euclidean norm with loops. Rank three small vectors by similarity to a query. Handle the zero vector explicitly.",
+        "verify": "Check [1,2] dot [3,4] = 11. Give two vectors with zero dot product and two with cosine 1 but different lengths.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 9"
+      },
+      {
+        "number": 10,
+        "title": "Matrix multiplication",
+        "learn": "Represent examples as rows and features as columns. Track inner dimensions and transpose.",
+        "build": "Write matrix multiplication using three loops. Verify it on rectangular inputs, an identity matrix and a one-row batch.",
+        "verify": "Check each output by a row-column dot product. Show a case where reversing the operands is invalid.",
+        "starter": "work/foundations.py",
+        "check_cmd": "python3 check.py 10"
+      },
+      {
+        "number": 11,
+        "title": "NumPy and broadcasting",
+        "learn": "Learn ndarray, shape, axis, dtype, slicing, views, copies, reductions and broadcasting.",
+        "build": "Rebuild the previous operations with @. Center feature columns. Compare vector and column subtraction. Plot a scatter chart with labeled axes.",
+        "verify": "For shapes (4,1) and (4,), predict the output shape before subtracting. Show that every centered column has near-zero mean.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 11"
+      },
+      {
+        "number": 12,
+        "title": "Linear systems",
+        "learn": "Study elimination, rank, projections, basis vectors and least squares. Ask when a solution is unique.",
+        "build": "Fit y = 2x + 1 from four points using a design matrix and np.linalg.lstsq. Add a duplicate feature and inspect rank.",
+        "verify": "Verify predictions before and after duplication. Explain why different weights can make the same predictions.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 12"
+      }
+    ],
+    "practice": {
+      "title": "What does a matrix multiply do?",
+      "prompt": "Two examples each have three features. Two columns of weights define two outputs. Predict the result shape, then take each row of X and multiply it by each column of W.",
+      "math": "X = [[1, 2, 3], [0, 1, 2]]     W = [[1, 0], [0, 2], [-1, 1]]|X @ W = [[-2, 7], [-2, 4]]     shape = (2, 2)",
+      "why": "The first output is 1 times 1, plus 2 times 0, plus 3 times -1. The shared dimension disappears because you sum over it. With a batch of rows, the same weights apply to each example.",
+      "bug": "An array with shape (4, 1) minus a vector with shape (4,) produces a (4, 4) table. Before taking a mean, assert that you have exactly one difference per example.",
+      "harder": "Add two identical columns to a design matrix. Fit a line, then add 3 to one duplicate weight and subtract 3 from the other. Explain why the predictions remain unchanged.",
+      "save": "Save a drawing of the dimensions, your three-loop version and the NumPy comparison. Include one input that must raise an error.",
+      "cmd": [
+        "python3 check.py 10",
+        "python3 addons/num/check.py 11",
+        "python3 addons/num/check.py 12"
+      ],
+      "guide": "addons/num/README.md",
+      "oral": "When can two different sets of weights make identical predictions on every training example?"
+    }
+  },
+  {
+    "module": 4,
+    "title": "Calculus and optimization",
+    "objective": "Follow a training update from an equation through the gradient to a plotted result.",
+    "read": "MIT 18.01 unit 1  /  MML 5, 7  /  Matplotlib",
+    "ai": "Ask for hints on the chain rule after drawing the calculation. Write every derivative, update and finite-difference test yourself.",
+    "pass": "Derive both gradients for mean((wx + b - y)^2). Check them numerically away from the optimum. Explain how a falling loss can hide a broken experiment.",
+    "lab": "guides/regression.md",
+    "weeks": [
+      {
+        "number": 13,
+        "title": "Slopes and limits",
+        "learn": "Review differences, rates, functions, exponentials, logs and the derivative of a square.",
+        "build": "Plot f(w) = (w - 3)^2 and its tangent at w = 1. Estimate the derivative with a centered difference for h from 1e-1 to 1e-8.",
+        "verify": "Check the slope is -4. Repeat on a cubic to expose approximation error. Explain why very small h can be unreliable.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 13"
+      },
+      {
+        "number": 14,
+        "title": "Chain rule",
+        "learn": "Study products, composition, local slopes, sums and partial derivatives. Draw x to prediction to error to loss.",
+        "build": "Differentiate a single squared error with respect to w and b. Extend it to a batch. Label every intermediate value.",
+        "verify": "Compare both derivatives to finite differences on three nonsymmetric points. Aim for absolute error below 1e-5 in float64.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 14"
+      },
+      {
+        "number": 15,
+        "title": "Gradient descent",
+        "learn": "Understand learning rate, gradient direction and convergence. Derive one update for w = 1 and target 3.",
+        "build": "Write a loop and plot losses for rates 0.1, 0.5 and 1.1 on the same quadratic. Track both parameter and loss.",
+        "verify": "Predict which rate reaches 3 in one step and which diverges. Identify the factor of two in the derivative.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 15"
+      },
+      {
+        "number": 16,
+        "title": "Loss audit",
+        "learn": "Study mean versus sum and how batch size changes gradients. Review part 1 of the included notebook.",
+        "build": "Reproduce the broadcasting bug. Test an exact prediction, swapped labels and batch size one. Compare a separate NumPy error measure.",
+        "verify": "Show how incorrect broadcasting gives loss 8 for perfect predictions. Verify that fixing the shape reverses the gradient at w = 1 in the notebook.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 16"
+      }
+    ],
+    "practice": {
+      "title": "Which way should the weight move?",
+      "prompt": "Choose one example with input x = 2 and target y = 5. Start with weight w = 1 and bias b = 0. A derivative tells you how fast the loss changes as you change one parameter.",
+      "math": "p = w*x + b = 2     e = p - y = -3     L = e^2 = 9|dL/dw = 2*e*x = -12     dL/db = 2*e = -6",
+      "why": "At a learning rate of 0.01, subtracting the gradients gives w = 1.12 and b = 0.06. The new prediction is 2.30. The loss falls to 7.29. Calculate both gradients before changing either parameter.",
+      "bug": "Use a plus sign for the update. The loss increases. Then omit the factor of two. The loss can still decrease, but a centered difference will expose the incorrect derivative.",
+      "harder": "For a batch, average the example gradients. Double the batch by duplicating its rows. The mean gradient should stay the same. A sum gradient should double. Test both.",
+      "save": "Save a graph of loss against update number for three rates. Label both axes. Add a table of analytical and numerical derivatives, including one case with negative x.",
+      "cmd": [
+        "python3 addons/num/check.py 14",
+        "python3 addons/num/check.py 16",
+        "python3 labs/regression.py --smoke --out runs/line"
+      ],
+      "guide": "guides/regression.md",
+      "oral": "What would you expect a finite-difference check to show if you forgot to divide by batch size?"
+    }
+  },
+  {
+    "module": 5,
+    "title": "Probability and evidence",
+    "objective": "Estimate uncertainty and decide whether a measured improvement justifies another experiment.",
+    "read": "MML 6  /  ISLP 2, 5",
+    "ai": "Have AI question assumptions after you write them down. Derive the estimator, choose the sampling unit and write the simulation yourself.",
+    "pass": "Given two sets of paired run scores, report the per-seed differences and a measure of uncertainty. Explain what your sample cannot establish.",
+    "lab": "addons/num/README.md",
+    "weeks": [
+      {
+        "number": 17,
+        "title": "Chance and dependence",
+        "learn": "Study events, complements, conditional probability, independence and Bayes' rule using counts.",
+        "build": "Construct a 100-item table with 10 positives, 8 true alarms and 9 false alarms. Simulate drawing a random flagged item.",
+        "verify": "Compute precision 8/17 and recall 8/10. Explain why the two denominators differ and what happens when prevalence falls.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 17"
+      },
+      {
+        "number": 18,
+        "title": "Distributions and noise",
+        "learn": "Study expectation, variance, standard deviation, Bernoulli trials and sample means. Distinguish population from sample variance.",
+        "build": "Write a seeded coin simulator. Compare the distribution of 1,000 sample means for 10, 100 and 1,000 tosses.",
+        "verify": "Compare each spread with sqrt(p(1-p)/n). Explain why four times the samples roughly halves standard error.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 18"
+      },
+      {
+        "number": 19,
+        "title": "Likelihood and logs",
+        "learn": "Study products of probabilities, natural logs, entropy and negative log likelihood. Trace a categorical prediction.",
+        "build": "Compute mean negative log likelihood for probabilities 0.8, 0.5 and 0.2 assigned to true labels. Verify with NumPy.",
+        "verify": "Explain why lower is better and how to handle zero probability. Check a uniform four-class model gives ln(4).",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 19"
+      },
+      {
+        "number": 20,
+        "title": "Paired comparisons",
+        "learn": "Learn resampling, confidence intervals, effect size and repeated testing. Separate training seeds from test examples.",
+        "build": "Generate 30 paired synthetic scores. Bootstrap paired differences 2,000 times. Plot the distribution and retain all raw values.",
+        "verify": "Change to independent resampling and explain the difference. With only three seeds, report each result and avoid strong claims.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 20"
+      }
+    ],
+    "practice": {
+      "title": "How much evidence is in three runs?",
+      "prompt": "Measure validation accuracy with the same three seeds for models A and B. The following are practice scores in percent. Calculate B minus A before taking the mean.",
+      "math": "A = [70, 80, 90]     B = [72, 79, 95]|paired changes = [+2, -1, +5] points     mean = +2 points",
+      "why": "The paired differences have a sample standard deviation of 3 points. One seed got worse. Three seeds illustrate variation on this split. They give little information about performance on new datasets.",
+      "bug": "Shuffle only the B rows and pair by row number. You can lose the seed pairing even if both averages stay the same. Join by seed and reject duplicates.",
+      "harder": "Bootstrap 30 paired synthetic outcomes. Repeat with a new sample of 30. Explain the difference between uncertainty over examples and uncertainty over independent training runs.",
+      "save": "Keep a file of seed IDs and both outcomes. Attach a labeled plot of the differences, the number of independent units and one reason your interval might be too narrow.",
+      "cmd": [
+        "python3 addons/num/check.py 17",
+        "python3 addons/num/check.py 20",
+        "python3 labs/regression.py --out runs/uncertainty"
+      ],
+      "guide": "addons/num/README.md",
+      "oral": "Would 1,000 samples from one model tell you how much the result changes when you retrain it?"
+    }
+  },
+  {
+    "module": 6,
+    "title": "Classical machine learning",
+    "objective": "Build a fair baseline and prevent data leakage before moving to neural networks.",
+    "read": "ISLP 2-6  /  MML 9  /  CS231n 2-3",
+    "ai": "Use AI to review the split logic after you freeze it. You specify metric, baseline, features and threshold. Write the models before using a library.",
+    "pass": "Deliver a report with a baseline, validation comparison and one final test run. Find one failure that accuracy alone conceals.",
+    "lab": "addons/num/README.md",
+    "weeks": [
+      {
+        "number": 21,
+        "title": "Data splits and baselines",
+        "learn": "Define a feature, label, example, distribution shift and target leakage. Know the purpose of each split.",
+        "build": "Generate 2,000 two-dimensional points with noisy linear labels. Split 70/15/15 by ID. Seed the split and fit scaling on training data only.",
+        "verify": "Check split IDs do not overlap. Record class counts and the majority baseline. Hide test labels until week 24.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 21"
+      },
+      {
+        "number": 22,
+        "title": "Linear regression",
+        "learn": "Study residuals, squared loss, least squares, batch descent and regularization.",
+        "build": "Create a separate continuous target with noise. Fit it by gradient descent and by least squares. Plot residuals against predictions.",
+        "verify": "Compare losses on the same examples. Diagnose a high learning rate and show how a constant predictor performs.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 22"
+      },
+      {
+        "number": 23,
+        "title": "Binary classification",
+        "learn": "Study the sigmoid, odds, stable log loss, decision thresholds and confusion matrices.",
+        "build": "Implement logistic regression in NumPy. Use logaddexp for loss. Derive the gradient and check it on five examples.",
+        "verify": "Verify extreme logits remain finite. Sweep thresholds on validation only. Plot precision and recall against threshold.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 23"
+      },
+      {
+        "number": 24,
+        "title": "Model selection",
+        "learn": "Study bias, variance, regularization strength, and selection bias. Define what evidence would change your choice.",
+        "build": "Compare three regularization strengths on validation. Lock a configuration and evaluate once on the test split. Record misclassified examples.",
+        "verify": "Report counts, metrics and a limitation. Show how a leaking feature creates a false improvement using a separate toy dataset.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 24"
+      }
+    ],
+    "practice": {
+      "title": "When does accuracy hide a failure?",
+      "prompt": "Suppose 10 out of 100 items are positive. A classifier flags 17 items. Eight flags are correct. Build the four cells of a confusion matrix before calculating any rates.",
+      "math": "TP = 8    FP = 9    FN = 2    TN = 81|accuracy = 89%    precision = 8/17    recall = 8/10",
+      "why": "A classifier that always predicts negative scores 90% accuracy and misses every positive. Choose the decision metric before tuning. State the consequence of each kind of mistake.",
+      "bug": "Normalize every row before splitting data. Now add a large value to a held-out feature and refit. If the training features change, the preprocessing leaks information. Fit the scaler on training rows only.",
+      "harder": "Change the relative cost of a missed positive and a false alarm. Choose a threshold on validation data. Freeze it and evaluate on the test set once. Explain how the preferred threshold changed.",
+      "save": "Save the split IDs, training statistics, validation sweep and one final confusion matrix. Include a baseline and a short error analysis of five examples.",
+      "cmd": [
+        "python3 addons/num/check.py 21",
+        "python3 addons/num/check.py 23",
+        "python3 addons/num/check.py 24"
+      ],
+      "guide": "addons/num/README.md",
+      "oral": "What information must you withhold while you choose a threshold? How would you enforce that rule?"
+    }
+  },
+  {
+    "module": 7,
+    "title": "Neural networks from scratch",
+    "objective": "Derive backpropagation and train a small nonlinear classifier using NumPy.",
+    "read": "CS231n 3-4  /  MML 5, 7  /  CMU HW0-1",
+    "ai": "Ask for a counterexample or gradient-check plan. Keep the forward pass, backward pass and parameter updates independent of AI-generated code.",
+    "pass": "Match finite differences at several weights in both layers and both biases. Overfit a tiny set and explain the role of a nonlinear activation.",
+    "lab": "guides/mlp.md",
+    "weeks": [
+      {
+        "number": 25,
+        "title": "A neuron and a network",
+        "learn": "Study affine maps, hidden units, tanh, ReLU, logits and the XOR pattern. Trace dimensions for batch, features, hidden width and classes.",
+        "build": "Implement a two-layer forward pass. Plot XOR points. Compare to the linear classifier on this data. Choose a small hidden width.",
+        "verify": "Remove the activation and combine the two affine maps algebraically. Explain why more linear layers cannot solve XOR.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 25"
+      },
+      {
+        "number": 26,
+        "title": "Stable classification loss",
+        "learn": "Study one-hot labels, logits, softmax, numerical overflow and cross-entropy. Derive the gradient with respect to logits.",
+        "build": "Subtract the maximum per row before exponentiation. Implement a stable log-softmax and mean loss. Test shifted logits.",
+        "verify": "Check rows sum to one and adding 1,000 to all logits leaves the probabilities and loss unchanged within tolerance.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 26"
+      },
+      {
+        "number": 27,
+        "title": "Backpropagation",
+        "learn": "Use the chain rule through matrix multiplication, tanh and sums. Work out why the bias gradient sums over the batch.",
+        "build": "Derive gradients for both weight matrices and biases. Implement the backward pass. Compare a centered difference at sampled coordinates.",
+        "verify": "Record largest absolute and relative errors. Try omitting the batch divisor and identify the factor in the discrepancy.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 27"
+      },
+      {
+        "number": 28,
+        "title": "Train and diagnose",
+        "learn": "Study initialization, saturation, model capacity and decision boundaries. Read the guide before opening its reference code.",
+        "build": "Fit 16 examples first. Then train on the full training split. Vary hidden width while holding split and budget fixed.",
+        "verify": "Plot validation performance and a decision boundary. Explain a failed run. Compare with the reference only after your implementation works.",
+        "starter": "addons/num/student.py",
+        "check_cmd": "python3 addons/num/check.py 28"
+      }
+    ],
+    "practice": {
+      "title": "Can you derive the training signal?",
+      "prompt": "Use a two-class network. Its final scores, called logits, are [0, 0]. Class 1 is correct. Work out both probabilities and the gradient of the negative log probability of class 1.",
+      "math": "p = [0.5, 0.5]     target = [0, 1]     loss = ln(2)|dL/dz = p - target = [0.5, -0.5]    for one example",
+      "why": "The derivative of log(sum(exp(z))) is softmax. Subtract the derivative of the correct logit. Gradient descent lowers the wrong score and raises the correct one. For a batch mean, divide the gradient by the batch size once.",
+      "bug": "Test scores [1000, -1000] with class 1 as the target. A naive exponential can overflow. Subtract the row maximum, then compute loss in log space. Expect 2000, even if the smaller probability rounds to zero.",
+      "harder": "For H = tanh(X @ W1 + b1) and Z = H @ W2 + b2, start with G = dL/dZ. Derive dW2 = H.T @ G and dH = G @ W2.T. Continue through tanh using 1 - H**2.",
+      "save": "Keep your four gradients, their largest errors and a learning curve. Show that disabling the activation prevents a two-layer linear model from solving XOR.",
+      "cmd": [
+        "python3 addons/num/check.py 27",
+        "python3 addons/num/check.py 28",
+        "python3 labs/manual_mlp.py --smoke"
+      ],
+      "guide": "guides/mlp.md",
+      "oral": "Explain the shape of the bias gradient. Where did the dimension for the training examples go?"
+    }
+  },
+  {
+    "module": 8,
+    "title": "PyTorch training engineering",
+    "objective": "Turn the handwritten network into a repeatable training job with checkpoint recovery.",
+    "read": "PyTorch basics  /  CMU HW1-2  /  CS231n 4",
+    "ai": "AI can draft log formatting and extra test cases. You implement the train step, parameter mapping, gradient checks and resume logic.",
+    "pass": "Compare one update against NumPy. Resume a deterministic CPU run midway and match uninterrupted final parameters. Explain all saved state.",
+    "lab": "addons/recovery/README.md",
+    "weeks": [
+      {
+        "number": 29,
+        "title": "Autograd",
+        "learn": "Study tensors, devices, requires_grad, calculation graphs, detach, no_grad and gradient accumulation.",
+        "build": "Port the NumPy model to PyTorch with identical initial values. Compare logits, loss, gradients and a single SGD update in float64.",
+        "verify": "Compare all arrays with a stated tolerance. Intentionally skip clearing gradients and predict what the second backward pass does."
+      },
+      {
+        "number": 30,
+        "title": "A training loop",
+        "learn": "Study Dataset, DataLoader, shuffling, batch size, train mode, eval mode and inference mode.",
+        "build": "Write a module and training loop. Log per-example loss and accuracy. Use a final partial batch and vary batch size.",
+        "verify": "Show why averaging the batch means equally is wrong when sizes differ. Check the weighted result against one full batch."
+      },
+      {
+        "number": 31,
+        "title": "Optimizers and stability",
+        "learn": "Study SGD, momentum, Adam, weight decay, schedules, clipping and mixed precision.",
+        "build": "Implement scalar momentum and one Adam update. Compare to PyTorch with identical hyperparameters. Start in FP32 before trying BF16.",
+        "verify": "Log gradient norms and finite values. Compare runs at equal examples and report update counts. Keep the validation set fixed."
+      },
+      {
+        "number": 32,
+        "title": "Recovery and tests",
+        "learn": "Study checkpoint boundaries, RNG state, data order and optimizer buffers. Pick a deterministic CPU reference run.",
+        "build": "Save model, optimizer, step, random states and the next data position. If using a scheduler or scaler, save its state too. Resume after update 10 of 20.",
+        "verify": "Compare the next minibatch, loss and final weights. Deliberately omit momentum state and locate the first disagreement."
+      }
+    ],
+    "practice": {
+      "title": "Can training resume exactly?",
+      "prompt": "Consider stochastic gradient descent with momentum. A weight is 1, the momentum coefficient is 0.9, the old momentum buffer is 2, the next gradient is 3 and the learning rate is 0.1. Ignore weight decay and dampening.",
+      "math": "buffer = 0.9*2 + 3 = 4.8       new weight = 1 - 0.1*4.8 = 0.52|missing buffer = 0             new weight = 1 - 0.1*3 = 0.70",
+      "why": "The forward pass can produce exactly the same loss before this update. Comparing only that loss misses the missing optimizer state. Compare the next batch IDs, post-update weights and subsequent loss.",
+      "bug": "Restart a 20-update CPU run after update 10. Restore the weights and intentionally skip optimizer state. Find the first inconsistent value. Restore momentum and repeat. Then try losing the sampler position.",
+      "harder": "Add shuffling with a dedicated random generator. Save its state and current permutation. Explain why saving a seed alone cannot reconstruct the middle of a partially consumed epoch.",
+      "save": "Keep the uninterrupted trace and both restarts. Mark the first divergence. State which comparisons are exact on CPU and where you permit a floating-point tolerance.",
+      "cmd": [
+        "python3 addons/recovery/replay.py --numpy-only",
+        "python3 addons/recovery/replay.py",
+        "python3 labs/torch_mlp.py --device cuda --smoke"
+      ],
+      "guide": "addons/recovery/README.md",
+      "oral": "What state would you save to resume on the next batch if the data order is shuffled?"
+    }
+  },
+  {
+    "module": 9,
+    "title": "Tokens and training data",
+    "objective": "Build a reversible tokenizer, a clean split and a working next-token baseline.",
+    "read": "CS336 assignments 1, 4  /  Attention paper sections 1-3",
+    "ai": "Use AI to invent difficult input strings after you choose the split. You write the tokenizer, data checks and target shift.",
+    "pass": "Round-trip multilingual text and whitespace. Show no document overlap. Explain a one-position target shift and beat or analyze a uniform baseline.",
+    "lab": "addons/language/README.md",
+    "weeks": [
+      {
+        "number": 33,
+        "title": "Bytes and vocabulary",
+        "learn": "Study Unicode, UTF-8, bytes, token IDs, vocabulary and special tokens. Separate text length from byte length.",
+        "build": "Encode text as byte IDs. Decode it. Include empty strings, repeated spaces, newlines and non-English characters. Count vocabulary use.",
+        "verify": "Assert exact round trips. Show why arbitrary byte slices can break a character and why token counts depend on encoding.",
+        "starter": "addons/language/work.py",
+        "check_cmd": "python3 addons/language/check.py 33"
+      },
+      {
+        "number": 34,
+        "title": "Pair merges",
+        "learn": "Learn byte pair encoding, adjacent pair counts, deterministic tie breaking and non-overlapping replacement.",
+        "build": "Train 20 merges on a small training corpus you wrote. Implement encode and decode using the learned order. Save the merge rules.",
+        "verify": "Test repeated runs of the same symbol. Confirm the vocabulary never uses validation examples. Measure held-out bytes per token.",
+        "starter": "addons/language/work.py",
+        "check_cmd": "python3 addons/language/check.py 34"
+      },
+      {
+        "number": 35,
+        "title": "Data provenance",
+        "learn": "Review licensing, document boundaries, duplicates, prompt leakage and contamination. Identify correlated document families.",
+        "build": "Create 100 short synthetic documents in families. Hold out whole families. Hash normalized documents and remove duplicates across splits.",
+        "verify": "Deliberately insert a copy with extra whitespace. Catch it. Document what exact hashing misses and the rules for excluding examples.",
+        "starter": "addons/language/work.py",
+        "check_cmd": "python3 addons/language/check.py 35"
+      },
+      {
+        "number": 36,
+        "title": "Next-token examples",
+        "learn": "Study sequence length, windows, shifting, padding and the unigram and bigram baselines.",
+        "build": "Build input and target windows shifted by one token. Print one decoded pair. Train smoothed count models and calculate held-out loss.",
+        "verify": "Compare the same tokenization and denominator across models. Mask padding. Assert that train windows never cross into held-out documents.",
+        "starter": "addons/language/work.py",
+        "check_cmd": "python3 addons/language/check.py 36"
+      }
+    ],
+    "practice": {
+      "title": "Where is the next-token answer?",
+      "prompt": "Convert the three characters ABA into UTF-8 byte IDs. Build a training pair that predicts each next byte. Write out the two events before using slices.",
+      "math": "bytes = [65, 66, 65]     inputs = [65, 66]     targets = [66, 65]|given A, predict B       given A B, predict A",
+      "why": "The last input has no target unless you provide an end symbol. Keep each window inside its document. Learn any pair merges using only training documents. Apply the frozen merge order to later data.",
+      "bug": "Give the model identical inputs and targets at every position. A model that simply repeats its current token can now look excellent. Print one decoded pair and check that the target is one position ahead.",
+      "harder": "For a vocabulary of two symbols and training text ABA, apply add-one smoothing. After A, the counts for A and B are 1 and 2. The probability of B is 2/3. Check the reverse transition too.",
+      "save": "Save a token vocabulary, family split manifest and decoded examples. Include the held-out loss for unigram and bigram models with the exact same scoring unit.",
+      "cmd": [
+        "python3 addons/language/check.py 33",
+        "python3 addons/language/check.py 35",
+        "python3 addons/language/check.py 36"
+      ],
+      "guide": "addons/language/README.md",
+      "oral": "When could a perfect encode-decode round trip still leave your evaluation contaminated?"
+    }
+  },
+  {
+    "module": 10,
+    "title": "Attention and a small Transformer",
+    "objective": "Build a causal sequence model. Test whether changing a later token affects an earlier prediction.",
+    "read": "Attention paper 3  /  CS336 assignment 1  /  notebook part 2",
+    "ai": "Implement attention, masking and target alignment yourself. Ask an agent to attack the tests. Check its assumptions before adding any cases.",
+    "pass": "Rebuild attention from memory. Show that changing a future key cannot affect earlier outputs. Train a copy model and explain its two baselines.",
+    "lab": "guides/mini_lm.md",
+    "weeks": [
+      {
+        "number": 37,
+        "title": "Scaled dot products",
+        "learn": "Study queries, keys, values, row-wise softmax and scaling by the square root of the head width.",
+        "build": "Compute one head on three positions by hand. Implement it in NumPy, then compare against PyTorch. Work through notebook part 2.",
+        "verify": "In the notebook, equal scores on values 2, 4, 9 give causal outputs 2, 3, 5. Use the separate terminal lab to test future keys and values."
+      },
+      {
+        "number": 38,
+        "title": "A decoder block",
+        "learn": "Trace batch, sequence, heads and width through projections, a causal mask, residual connections, normalization and a feed-forward layer.",
+        "build": "Write a small decoder block with token and position embeddings. Count every parameter before summing tensor sizes in code.",
+        "verify": "Use a sequence length different from the head width. Ensure logits have shape [batch, sequence, vocabulary]. Test on one example."
+      },
+      {
+        "number": 39,
+        "title": "Training and generation",
+        "learn": "Distinguish predicting a token given the correct history from generating a sequence from the model's own outputs.",
+        "build": "Overfit a tiny repeated pattern. Write greedy decoding and seeded sampling. Predict the next symbol using the last valid logit.",
+        "verify": "Prove the model never sees a target at its input position. Compare token accuracy with exact sequence accuracy."
+      },
+      {
+        "number": 40,
+        "title": "A controlled ablation",
+        "learn": "An ablation isolates the effect of removing one component. The copy task uses eight symbols.",
+        "build": "Build a control that hides the prefix. Match initialization, examples and updates within each seed. Run the included reference after your own attempt.",
+        "verify": "State the random token baseline of 1/8. Compare visible and hidden results. Do not generalize a copy result to natural language."
+      }
+    ],
+    "practice": {
+      "title": "Can the model see the future?",
+      "prompt": "Use a single attention head with three identical keys and queries. The allowed scores are equal, so the output at each position is the mean of the visible values. Change only the last value.",
+      "math": "values = [2, 4, 12]    causal output = [2, 3, 6]|values = [2, 4, 42]    causal output = [2, 3, 16]",
+      "why": "A future value cannot affect an earlier output. For rows that represent queries, a lower triangle can specify allowed keys. An upper triangle above the diagonal can specify blocked keys. Always check the meaning of True.",
+      "bug": "First reverse the mask. Next restore the mask and normalize keys over time instead of features. A change to the final key can now alter an earlier output before masking. Test both key and value changes.",
+      "harder": "Run the copy model with the prompt hidden. A uniform guess has probability 1/8 per token and 1/4096 for a complete four-token message. Explain why the model can score differently on these metrics.",
+      "save": "Submit a marked-up 3 by 3 mask, one counterexample for each fault and a report from paired training runs. Show one generated message and its correct answer.",
+      "cmd": [
+        "python3 labs/attention_lab.py",
+        "python3 labs/attention_lab.py --check",
+        "python3 labs/mini_lm.py --device cuda --smoke"
+      ],
+      "guide": "guides/mini_lm.md",
+      "oral": "Why can a model with a broken mask pass a gradient check and still have excellent validation loss?"
+    }
+  },
+  {
+    "module": 11,
+    "title": "Research methods and scaling",
+    "objective": "Turn a model change into a falsifiable claim with a fixed experimental budget.",
+    "read": "CS336 assignments 2-3  /  Scaling paper 2-3  /  guides/text_lm.md",
+    "ai": "Delegate job scripts after one hand-run pair. Audit generated configs and all exclusions. You choose the primary metric and stopping rule.",
+    "pass": "Produce a two-page report with the plan, independent runs, raw points, uncertainty and a plausible alternative explanation. Include a negative result if present.",
+    "lab": "guides/paired.md",
+    "weeks": [
+      {
+        "number": 41,
+        "title": "Plan before running",
+        "learn": "Define a research question, null hypothesis, practical effect threshold, primary metric and failure criteria. Distinguish exploration from confirmation.",
+        "build": "Predict whether position information changes copy accuracy. Complete the experiment template. Freeze a validation metric and a run budget.",
+        "verify": "Write a finding that would falsify your prediction. Specify the control, unit of analysis and policy for failed runs."
+      },
+      {
+        "number": 42,
+        "title": "A matched comparison",
+        "learn": "Study paired seeds, data order, initialization, training budget and implementation confounds.",
+        "build": "Compare the same initial weights and batches across three paired seeds with and without position embeddings. Set greedy exact accuracy as the main metric.",
+        "verify": "Verify examples and initial shared weights agree. Inspect paired changes and the distribution of errors by output position."
+      },
+      {
+        "number": 43,
+        "title": "Small scaling studies",
+        "learn": "Distinguish parameters, tokens, steps, time and memory. Read the scaling paper for method. Use a small local question.",
+        "build": "Compare three widths under an equal token budget. Record wall time, memory, parameter count and validation loss. Fit a simple trend on two points. Try the optional text lab.",
+        "verify": "Predict the third result before looking. Explain why matching tokens does not match compute and why three points cannot justify a large-model law."
+      },
+      {
+        "number": 44,
+        "title": "Reporting and review",
+        "learn": "Study selection bias, uncertainty, plots with honest scales and independent checks. Read individual failures.",
+        "build": "Recreate figures only from saved records. Include a table of failures and paired effects. Reserve the test split until all choices are frozen.",
+        "verify": "Rerun one configuration from scratch. Record versions, seed, tolerance and discrepancy. Have another reader challenge the conclusion."
+      }
+    ],
+    "practice": {
+      "title": "Does the model need position signals?",
+      "prompt": "Choose exact four-symbol copy accuracy as the primary measure. Compare a model with learned position embeddings to the same model with the position term disabled. Use the same initial parameters and batches within each pair.",
+      "math": "100 updates * 64 messages * 4 targets = 25,600 targets per run|2 conditions * 3 seeds = 6 runs, or 153,600 scored targets",
+      "why": "The factor changes whether the model adds the position term. Both models still receive a causal mask and a visible prompt. Removing one signal cannot show that the model has no information about order.",
+      "bug": "Compare the small and medium text presets. They change context, width, layers, batch and update count together. Write down why a measured difference cannot be attributed to width alone.",
+      "harder": "For a single-factor width study, hold all other settings fixed. Record validation bits per byte and elapsed time. Include the train-only frequency baseline. Do the extra parameters buy a useful gain?",
+      "save": "Save all six observations and their three differences. Write which way you subtracted. Explain what is fixed across seeds and what another dataset could change.",
+      "cmd": [
+        "python3 labs/paired.py --factor position --device cuda --out runs/pos.json",
+        "python3 labs/text_lm.py --device cuda --size smoke"
+      ],
+      "guide": "guides/paired.md",
+      "oral": "Which two conditions would distinguish a benefit from position embeddings from a benefit of more steps?"
+    }
+  },
+  {
+    "module": 12,
+    "title": "Post-training and evaluation",
+    "objective": "Train on a small instruction task and distinguish better behavior from an easier evaluation.",
+    "read": "CS336 assignment 5  /  DPO paper 3-4  /  ISLP 5",
+    "ai": "Use AI for candidate prompts and independent critique. Manually inspect examples and score the reference set yourself. Keep the final test private.",
+    "pass": "Submit a clean split, a scorecard with failure examples and a check that prompt tokens did not contribute to the supervised loss.",
+    "lab": "addons/language/README.md",
+    "weeks": [
+      {
+        "number": 45,
+        "title": "Design an evaluation",
+        "learn": "Study coverage, label quality, leakage, exact match, partial credit and invalid outputs. Use a deterministic task.",
+        "build": "Generate copy and reverse instructions with a tiny fixed alphabet. Reserve unseen symbol sequences by ID. Write an exact verifier and a copy-only baseline.",
+        "verify": "Test wrong length, repeated symbols, extra text and one-off mistakes. Ensure a model cannot win by copying every input.",
+        "starter": "addons/language/work.py",
+        "check_cmd": "python3 addons/language/check.py 45"
+      },
+      {
+        "number": 46,
+        "title": "Supervised fine-tuning",
+        "learn": "Trace a prompt, delimiter and answer. Understand teacher forcing, padding and response-only training loss.",
+        "build": "Build a compatible small base model and checkpoint it. Adapt a copy of it on instructions. Mask prompt and padding targets after shifting.",
+        "verify": "Change logits at ignored positions. Assert the loss is unchanged. Compare base and adapted models on identical prompts, including the original task.",
+        "starter": "addons/language/work.py",
+        "check_cmd": "python3 addons/language/check.py 46"
+      },
+      {
+        "number": 47,
+        "title": "Preference learning",
+        "learn": "Study sequence log probability, preferred and rejected completions, the frozen reference model and the DPO objective.",
+        "build": "Compute one preference loss by hand and implement it with log-sigmoid. Start with identical policy and reference. Swap the preferred completion.",
+        "verify": "Check initial loss equals ln(2). Verify one gradient step increases the chosen log-probability margin on the training pair. Check reference gradients stay absent.",
+        "starter": "addons/language/work.py",
+        "check_cmd": "python3 addons/language/check.py 47"
+      },
+      {
+        "number": 48,
+        "title": "Reward and generalization",
+        "learn": "Study reinforcement learning vocabulary, policy, action, reward and reward hacking. Distinguish a learning signal from a useful outcome.",
+        "build": "Implement a two-action bandit with a known reward distribution. Separately compare an easy partial-credit score with your exact verifier.",
+        "verify": "Construct an answer that wins partial credit while failing the task. Freeze the test configuration and report which errors survive training.",
+        "starter": "addons/language/work.py",
+        "check_cmd": "python3 addons/language/check.py 48"
+      }
+    ],
+    "practice": {
+      "title": "Which tokens should affect the loss?",
+      "prompt": "Let an instruction contain a prompt, separator, two answer tokens and padding. Row t predicts the token at t+1. Mark the rows whose targets are part of the answer.",
+      "math": "token index    0       1       2       3       4|token          ask     sep     A       B       pad|score rows     1 and 2         target indices   2 and 3",
+      "why": "Average the two answer losses. If the probabilities assigned to A and B are 0.5 and 0.25, the mean loss is about 1.040 nats. Keep both answers in the denominator even when there is more padding.",
+      "bug": "Shift the targets correctly but leave the answer mask unshifted. Perturb only ignored rows and check the loss stays fixed. Perturb one correct answer logit and confirm that the loss changes.",
+      "harder": "For direct preference optimization, start the policy equal to its frozen reference. The difference of their chosen-minus-rejected log probability margins is zero. The initial loss is ln(2). Which way should the gradient move the policy?",
+      "save": "Keep an annotated token example, an exact verifier and one case that earns partial credit despite being wrong. Report performance separately on copy and reverse prompts.",
+      "cmd": [
+        "python3 addons/language/check.py 46",
+        "python3 addons/language/check.py 47",
+        "python3 addons/language/torch_check.py --device cuda"
+      ],
+      "guide": "addons/language/README.md",
+      "oral": "Can a prompt token influence an update even if its own target is ignored in the loss? Trace the path."
+    }
+  },
+  {
+    "module": 13,
+    "title": "C++ and memory systems",
+    "objective": "Read and implement a small numeric program below the Python layer. Explain its memory behavior.",
+    "read": "LearnCpp functions, references, vectors  /  CMU HW3",
+    "ai": "Use an assistant to interpret compiler messages after your own diagnosis. Keep memory ownership, indices and the reference implementation under your control.",
+    "pass": "Compile and test a vector routine for zero and odd lengths. Explain its complexity, memory traffic, lifetime and how to divide it safely across threads.",
+    "lab": "guides/axpy.md",
+    "weeks": [
+      {
+        "number": 49,
+        "title": "Compilation and types",
+        "learn": "Learn source, compiler, object file, executable, return code, signedness, floating-point types and compiler warnings.",
+        "build": "Write a C++17 function for y = a*x + y using std::vector. Compile with warnings. Recreate a Python test case in C++.",
+        "verify": "Predict outputs for length 0, 1 and 5. Reject unequal lengths. Explain the difference between compile time and run time."
+      },
+      {
+        "number": 50,
+        "title": "Memory and ownership",
+        "learn": "Learn stack and heap, references, const, copies, resource lifetime, bounds and contiguous memory.",
+        "build": "Replace a pass-by-value parameter with a const reference as appropriate. Measure copies on a larger input. Run a debug build with sanitizers if supported.",
+        "verify": "Explain when a vector resize invalidates a pointer. Compare results before timing. Separate allocation from arithmetic."
+      },
+      {
+        "number": 51,
+        "title": "Layout and locality",
+        "learn": "Study strides, row-major storage, cache lines, bandwidth and arithmetic intensity. Estimate bytes touched.",
+        "build": "Implement row-first and column-first sums over the same array. Validate with a higher precision sum. Time three sizes with repeats.",
+        "verify": "Report measurement spread. Explain why equal operation counts need not give equal runtimes and why rounding can differ."
+      },
+      {
+        "number": 52,
+        "title": "Concurrency",
+        "learn": "Study processes versus threads, shared data, locks, partitioning and reductions. Learn how rounding depends on summation order.",
+        "build": "Split a sum into two disjoint ranges with a local result for each thread. Join both before combining. Cover an odd length.",
+        "verify": "Test all elements are used once. Compare to a serial reference. Identify when thread overhead dominates the computation."
+      }
+    ],
+    "practice": {
+      "title": "How much memory does a loop touch?",
+      "prompt": "Compute a*x + y for two arrays of three 32-bit floats. Write the output to a new array. Assume one load of each input element and one output store. Ignore cache and allocation effects.",
+      "math": "a = -1.5     x = [2, -1, 0.5]     y = [0.25, 2, -1]|out = [-2.75, 3.5, -1.75]     minimum array traffic = 36 bytes",
+      "why": "Each element needs a multiply and an add. Count two operations per 12 bytes, or about 0.167 operations per byte. That ratio suggests memory traffic may matter. A timing experiment must confirm the actual bottleneck.",
+      "bug": "Pass a large vector by value. Compare with a const reference. Keep the result observable, use an optimized build and time allocation separately. Check that the compiler did not remove the calculation.",
+      "harder": "Split 1,001 items at index 500. Assign half-open ranges [0, 500) and [500, 1001). Write independent partial sums. Check the combined count and compare against a double-precision serial sum.",
+      "save": "Submit both build commands, test logs, a diagram of data ownership and a timing table for three sizes. Label all CPU simulations.",
+      "cmd": [
+        "g++ -x c++ -std=c++17 -O2 -Wall labs/axpy.cu -o runs/axpy_cpu",
+        "./runs/axpy_cpu"
+      ],
+      "guide": "guides/axpy.md",
+      "oral": "How could a loop over the same numbers run much slower after switching the order of the two loops?"
+    }
+  },
+  {
+    "module": 14,
+    "title": "GPU kernels and profiling",
+    "objective": "Write a first CUDA kernel, verify it and measure a bottleneck on the GB10.",
+    "read": "CUDA guide parts 1-2  /  PyTorch benchmark  /  CS336 assignment 2",
+    "ai": "Use AI to suggest profiling hypotheses and boilerplate after a measured baseline. Audit synchronization, data type, bounds and error checks yourself.",
+    "pass": "Submit a correctness table, a profiler trace and a benchmark with median and spread. Defend whether the experiment measures the GPU, transfers or the whole job.",
+    "lab": "guides/axpy.md and guides/gpu_bench.md",
+    "weeks": [
+      {
+        "number": 53,
+        "title": "GPU execution",
+        "learn": "Study grids, blocks, threads, warps and memory access. Trace a global index as block index times block width plus thread index.",
+        "build": "Draw the mapping for 257 elements with 256 threads per block. Implement the guarded vector kernel. Compare to the CPU reference in the guide.",
+        "verify": "Show the number of launched and useful threads. Verify lengths 0, 1, 255, 256 and 257. Check for launch and asynchronous errors."
+      },
+      {
+        "number": 54,
+        "title": "Measure matrix products",
+        "learn": "Learn warm-up, asynchronous dispatch, synchronization, repeated samples and percentiles.",
+        "build": "Predict work as roughly 2mnk operations. Benchmark three sizes in FP32 with synchronized boundaries. Save raw timings and device metadata.",
+        "verify": "Recompute one throughput value from elapsed seconds. Compare a small and large input. Separate device time from launch plus synchronization overhead."
+      },
+      {
+        "number": 55,
+        "title": "Mixed precision",
+        "learn": "Study FP32, BF16, FP16, exponent range, rounding, accumulation precision and output error. Learn when a tolerance is defensible.",
+        "build": "For identical dimensions and inputs, compare supported types with an independent reference. Record actual precision settings. Vary input scale.",
+        "verify": "Check for infinities and large absolute or relative discrepancies. Report the largest observed error alongside speed. Never hide a failed precision test."
+      },
+      {
+        "number": 56,
+        "title": "Profile and improve",
+        "learn": "Read a trace. Separate operator time, transfers, input work and idle gaps. Apply Amdahl's law before promising a speedup.",
+        "build": "Profile a full training step as well as a matrix product. Change one bottleneck, such as repeated data transfers. Repeat matched timings.",
+        "verify": "If a step spends 20% of time in an operation made twice as fast, predict 1/0.9 overall speedup. Compare with evidence and explain overhead."
+      }
+    ],
+    "practice": {
+      "title": "Does a faster kernel help the job?",
+      "prompt": "Map a vector of length 257 to blocks of 256 threads. Then predict the largest useful effect of speeding up an operation that takes 20% of a training step.",
+      "math": "blocks = ceil(257 / 256) = 2     idle threads = 512 - 257 = 255|new time fraction = 0.8 + 0.2/2 = 0.9     speedup = 1/0.9 = 1.11x",
+      "why": "The second block has one useful thread. Guard every memory access with i < n. An isolated 2x improvement in the operation means about 11% higher throughput for the full step if everything else stays fixed.",
+      "bug": "Time a GPU launch without waiting for completion. Compare that with synchronized measurements. The short time may include only dispatch. Warm up, use multiple repeats and keep the profiler separate from the timing run.",
+      "harder": "Compare supported BF16 and FP32 products on identical inputs. Calculate 2*n**3 divided by elapsed seconds for square matrices. Report sampled numerical error, throughput and the timing boundary together.",
+      "save": "Keep the launch arithmetic, boundary tests, a trace and raw timing samples. State whether the change helped the entire training step. Mark any unavailable GPU check as pending.",
+      "cmd": [
+        "nvcc -std=c++17 -O2 -arch=native labs/axpy.cu -o runs/axpy_gpu",
+        "./runs/axpy_gpu",
+        "python3 labs/gpu_bench.py --device cuda --smoke --trace"
+      ],
+      "guide": "guides/axpy.md and guides/gpu_bench.md",
+      "oral": "Which measurement would tell you whether a faster kernel reduces the time to complete training?"
+    }
+  },
+  {
+    "module": 15,
+    "title": "Inference and serving",
+    "objective": "Explain a request from tokenization through prompt processing, generation and streaming on a single Spark.",
+    "read": "PagedAttention paper 2-4  /  vLLM benchmark  /  PyTorch basics",
+    "ai": "Let AI draft result parsers after you define the timing boundary. Never send private prompts, credentials or logs to an external assistant.",
+    "pass": "Match cached and uncached outputs at every step. Explain why prompt length, active sequences and output length affect different measures.",
+    "lab": "addons/serving/README.md and guides/cache.md",
+    "weeks": [
+      {
+        "number": 57,
+        "title": "Generation phases",
+        "learn": "Separate tokenization, prefill, decode and sampling. Review causal attention. Identify keys and values that can be reused.",
+        "build": "Write an uncached next-token loop for a tiny model. Record prefix length and matrix shapes at each step. Predict the cost of extending the prefix.",
+        "verify": "Show which calculations repeat. Turn off dropout and fix the token stream when comparing implementations."
+      },
+      {
+        "number": 58,
+        "title": "Cache correctness",
+        "learn": "Study key-value storage, layers, KV heads, head width, element size and active sequence count.",
+        "build": "Implement one-token attention with a growing cache. Compare outputs to the full-prefix reference at each position. Compute raw cache bytes by hand.",
+        "verify": "Check the byte estimate for two lengths. Distinguish stored tensor bytes from allocator overhead and whole-model memory."
+      },
+      {
+        "number": 59,
+        "title": "A serving benchmark",
+        "learn": "Define time to first token, time per output token, end-to-end latency and completed tokens per second.",
+        "build": "Run local synthetic cases first. If your own vLLM server is idle and available, use a small fixed public prompt set. Vary one length or concurrency level.",
+        "verify": "Keep the model, tokenizer, sampling settings and measurement window fixed. Inspect actual token counts. Report cold and warm trials separately."
+      },
+      {
+        "number": 60,
+        "title": "Capacity decisions",
+        "learn": "Study continuous batching, queue delay, paging, throughput versus tail latency and shared CPU/GPU memory.",
+        "build": "Prepare a service note with median and p95 latency, sample count, throughput and a proposed operating point. Use simulation if no endpoint is available.",
+        "verify": "Label simulated data explicitly. Explain what would trigger a rollback. Never extrapolate a tiny attention test to a production service rate."
+      }
+    ],
+    "practice": {
+      "title": "Where does each second go?",
+      "prompt": "A single attention layer stores keys and values for two requests. Each request has 128 positions, four key-value heads and 32 features per head. A float32 element occupies four bytes.",
+      "math": "cache bytes = 2 * layers * batch * tokens * KV_heads * width * bytes|2 * 1 * 2 * 128 * 4 * 32 * 4 = 262,144 bytes = 256 KiB",
+      "why": "This is dense tensor storage. The complete memory footprint also includes model weights, temporary tensors, reserved pages and other processes. Compare cached and full-prefix outputs at every position before timing.",
+      "bug": "Count streamed chunks as tokens. A chunk can contain several tokens or only metadata. Use the reported token count when available. Treat the time to the first nonempty text chunk as a client-side estimate.",
+      "harder": "Two synthetic requests return seven tokens over a 0.9 second window. Their combined throughput is 7.78 tokens/s. Explain why removing a 0.1 second idle gap changes the question. Try the optional loopback client only on an idle local server.",
+      "save": "Save one request timeline, cache estimates and latency samples. Label the data as simulated or measured. Record prompt length and actual output counts. Avoid strong tail claims from a few requests.",
+      "cmd": [
+        "python3 labs/cache.py --device cuda",
+        "python3 addons/serving/stream.py --self-test",
+        "python3 addons/serving/stream.py"
+      ],
+      "guide": "addons/serving/README.md and guides/cache.md",
+      "oral": "If the first text arrives earlier but the full answer takes longer, which metric improved and which got worse?"
+    }
+  },
+  {
+    "module": 16,
+    "title": "Distributed training and recovery",
+    "objective": "Demonstrate gradient aggregation and recovery on one host. Design a separate test for real multi-GPU hardware.",
+    "read": "PyTorch distributed  /  CS336 assignment 2  /  CMU systems",
+    "ai": "AI may enumerate failure scenarios and review your runbook. You derive the reduction, implement a recovery check and label every simulated result.",
+    "pass": "Show a case where averaging local means reverses the update. Correct it, resume interrupted training and state what a second machine would test.",
+    "lab": "guides/parallel.md",
+    "weeks": [
+      {
+        "number": 61,
+        "title": "Ranks and reductions",
+        "learn": "Study rank, world size, shard, broadcast, all-reduce, sum and mean. Distinguish a worker from a GPU.",
+        "build": "Compute local gradients for a four-example batch split 3+1. Aggregate by rank and then by number of examples. Run the CPU simulator.",
+        "verify": "Reproduce +0.5 for the full batch and -1 for the naive average in the default example. Explain why a 2+2 split hides the issue."
+      },
+      {
+        "number": 62,
+        "title": "Two local workers",
+        "learn": "Learn rendezvous, collective ordering, timeouts and process groups. Review why matching call order matters.",
+        "build": "Run two CPU workers with labs/workers.py and compare 1+3, 2+2 and 3+1 splits. Then try the optional Gloo collective if supported.",
+        "verify": "Check both ranks receive the same value. Distinguish verified local communication from a mathematical simulation. Keep both workers off the single GPU."
+      },
+      {
+        "number": 63,
+        "title": "Partition a model",
+        "learn": "Study data, tensor and pipeline parallelism, parameter sharding and gradient accumulation. Estimate communication volume.",
+        "build": "Draw a two-device partition of a linear layer. Emulate it with CPU slices. Derive per-worker parameter, gradient and optimizer storage for your chosen precision.",
+        "verify": "Check concatenated or summed output against the full layer. Identify each collective. Do not infer network scaling from a local emulation."
+      },
+      {
+        "number": 64,
+        "title": "Fault recovery",
+        "learn": "Learn durable checkpoints, atomic replacement, consistency, restart boundaries and useful error logs.",
+        "build": "Interrupt only your own toy run after a saved step. Restore state, including data position. Compare losses and example IDs with a clean run.",
+        "verify": "Write a recovery runbook. For a future cluster, specify two GPU counts, the same global batch, throughput, communication time and failure checks."
+      }
+    ],
+    "practice": {
+      "title": "Can averaging reverse an update?",
+      "prompt": "The first worker has three examples. Each has gradient 2. The second worker has one example with gradient -4. Decide which examples should have the same influence.",
+      "math": "equal workers = (2 - 4) / 2 = -1|equal examples = (3*2 + 1*(-4)) / 4 = 0.5",
+      "why": "At weight 1 and learning rate 0.1, equal worker weighting gives 1.10 while equal example weighting gives 0.95. Compare the update against the loss on the full batch. The two policies move in opposite directions.",
+      "bug": "Use equal shard sizes. This can hide the denominator bug. Test all three splits and repeat with variable-length sequences. If the objective averages valid tokens, use the number of valid targets as the weight.",
+      "harder": "Split a linear layer by output columns. Concatenate the partial outputs. Now split the shared inner dimension. Sum the partial products and add bias once. Show why these splits need different communication.",
+      "save": "Keep a reference on one process and two independent partial sums. Add a recovery procedure. Separate local CPU results from measurements that need multiple GPUs.",
+      "cmd": [
+        "python3 labs/parallel.py --split 3",
+        "python3 labs/workers.py --split 2",
+        "python3 labs/workers.py --split 1"
+      ],
+      "guide": "guides/parallel.md",
+      "oral": "If one worker has no valid targets, which values can it contribute without dividing by zero?"
+    }
+  },
+  {
+    "module": 17,
+    "title": "Reproduce a published claim",
+    "objective": "Convert a paper into a small, honest reproduction with independently verifiable evidence.",
+    "read": "Attention paper 3.2.1 and footnote 4  /  CS336  /  PyTorch benchmark",
+    "ai": "Use AI to locate passages and critique your reasoning. Verify every citation in the original. Write the claim, controls, analysis and limitations personally.",
+    "pass": "Release a clean rerun command, data generator, raw results, plots, two-page report and deviations from the paper. Label the scope precisely.",
+    "lab": "addons/replication/README.md",
+    "weeks": [
+      {
+        "number": 65,
+        "title": "Choose a narrow claim",
+        "learn": "Read the attention paper on large dot products and softmax. Sample each query and key component independently from a standard normal distribution.",
+        "build": "Predict how the spread of independent unit-variance dot products changes with width. Derive why dividing by sqrt(d) should stabilize it.",
+        "verify": "Write a one-sentence claim and a falsifier. State assumptions about independence, variance, sequence length and masking."
+      },
+      {
+        "number": 66,
+        "title": "Build the experiment",
+        "learn": "Use widths 8, 32, 128 and 512. Hold key count at 64. Define entropy and the population used to estimate score spread.",
+        "build": "Generate 256 independent queries with matching key sets in bounded chunks per condition. Reuse each draw for scaled and unscaled scores. Use five seeds.",
+        "verify": "Check scaled and unscaled inputs are identical. Report a small float64 CPU comparison and check every probability row sums to one."
+      },
+      {
+        "number": 67,
+        "title": "Analyze and falsify",
+        "learn": "Measure score standard deviation, softmax entropy and maximum probability. Distinguish a mechanism test from a training result.",
+        "build": "Plot all seed results by width. Compare observed standard deviations to sqrt(d) and 1. Break one assumption using correlated or shifted inputs.",
+        "verify": "Explain a discrepancy. Preserve outliers. State why a synthetic result alone does not prove a downstream language model improves."
+      },
+      {
+        "number": 68,
+        "title": "Reproduce independently",
+        "learn": "Study environment capture, data generation seeds, filename conventions, version control and reporting limitations.",
+        "build": "Run from a clean extracted directory. Rebuild figures from raw data. Invite a peer to follow the instructions or repeat in a fresh session.",
+        "verify": "Give a five-minute defense without AI. Show the paper passage, what you tested, what changed and what remains unknown."
+      }
+    ],
+    "practice": {
+      "title": "Why divide by the square root of width?",
+      "prompt": "Take independent query and key vectors with d independent standard normal coordinates each. Each product has zero mean and variance one. Predict the standard deviation of the sum and of the scaled sum.",
+      "math": "Var(sum(q_i*k_i)) = d      SD(raw score) = sqrt(d)|SD(raw score / sqrt(d)) = 1      for d = 512, raw SD is about 22.63",
+      "why": "The paper proposes a scale based on an independence argument. Reuse each random draw for raw and scaled scores. With 64 keys per query, measure score spread, softmax entropy and the largest probability.",
+      "bug": "Repeat each vector’s first eight coordinates until it reaches width d. Individual coordinates still have unit variance, but their products repeat. The scaled standard deviation now grows as sqrt(d/8). Predict 8 at width 512.",
+      "harder": "Plot every seed, check an independent scalar dot product and compare your results with page 43. Explain why a successful synthetic test cannot demonstrate better language modeling after training.",
+      "save": "Keep the exact claim, the inputs you simulated, all 80 summary rows and a plot regenerated from the CSV. Include your departures from the original paper and an independent rerun.",
+      "cmd": [
+        "python3 addons/replication/run.py --out runs/scaling",
+        "python3 addons/replication/plot.py runs/scaling/records.csv"
+      ],
+      "guide": "addons/replication/README.md",
+      "oral": "If two coordinates are identical, which step in the variance argument requires a different calculation?"
+    }
+  },
+  {
+    "module": 18,
+    "title": "Independent research project",
+    "objective": "Design, execute and defend an original follow-up experiment on the Spark.",
+    "read": "Your chosen primary paper  /  project rubric  /  role references",
+    "ai": "Delegate repeatable tasks after signing off on a pilot. Keep an AI log of proposed changes, rejected suggestions, independent checks and final decisions.",
+    "pass": "Give a 15-minute technical defense and repair a planted bug live. A well-controlled negative result qualifies. Identify one next experiment that needs a cluster.",
+    "lab": "guides/paired.md and templates/experiment.md",
+    "weeks": [
+      {
+        "number": 69,
+        "title": "Choose the question",
+        "learn": "Select one direction. Study how attention scaling affects copy accuracy, how cache layout affects latency, or when weighting changes convergence.",
+        "build": "Write a one-page proposal with baseline, hypothesis, primary metric, practical threshold, equal budget, exclusions and memory limit. Identify the main confound.",
+        "verify": "Ask a reviewer to attack the design. Revise before seeing final outcomes. Archive the locked plan with a timestamp."
+      },
+      {
+        "number": 70,
+        "title": "Pilot and freeze",
+        "learn": "Distinguish an exploratory trial from a confirmatory comparison. Set stop rules for nonfinite loss, resource pressure and unexpected output.",
+        "build": "Run a small pilot on CPU and on the Spark when available. Verify outputs and timings. Freeze configurations, training seeds and the held-out split.",
+        "verify": "Inspect one raw example and one failed or deliberately corrupted case. Make sure a test detects the error before scaling up."
+      },
+      {
+        "number": 71,
+        "title": "Collect evidence",
+        "learn": "Prioritize a clean comparison over a large sweep. Use paired seeds for training or repeated interleaved timings for systems work.",
+        "build": "Run the locked study. Keep unsuccessful attempts. Inspect matched inputs, aggregate results with variability, and evaluate the final holdout once where relevant.",
+        "verify": "State effect size, spread and sample count. Check one alternative explanation. Separate exploratory observations from the planned comparison."
+      },
+      {
+        "number": 72,
+        "title": "Publish and defend",
+        "learn": "Prepare a readable engineering report, a short presentation and a repository someone else can execute. Omit secrets and private data.",
+        "build": "Present the question, math, implementation, result, limitations and next experiment. Rerun a small case live and explain a failure without an assistant.",
+        "verify": "Score the rubric. List missing experience explicitly. Seek external review and a real multi-device collaboration before claiming cluster proficiency."
+      }
+    ],
+    "practice": {
+      "title": "Does scaling help a trained model?",
+      "prompt": "Use the copy task to turn the preceding mathematical result into a new empirical question. Compare normal scaling with no scaling. Keep the model width, prompt, mask, batches, optimizer and evaluation code fixed.",
+      "math": "primary effect = exact accuracy with scaling - accuracy without it|example budget = 5 pairs * 2 runs * 100 updates * 64 messages",
+      "why": "Choose an effect worth acting on before you see the comparison. A possible threshold is five percentage points. If the pilot shows a ceiling, choose a shorter training budget before the study and explain your choice.",
+      "bug": "Inspect the code change. If removing the scale also changes the learning rate or the mask, you have two interventions. Reject the comparison. Use one pilot seed and separate study seeds.",
+      "harder": "Try a second width only as a new question. If the comparison is inconclusive, explain whether training variability, a measurement ceiling or the task itself limits the claim. Propose a test that separates those explanations.",
+      "save": "Defend one narrow conclusion in 15 minutes. Give another person a clean command, source, environment record, raw results, failure log and figure. Score the work with the rubric on page 44.",
+      "cmd": [
+        "python3 labs/paired.py --factor scale --device cuda --smoke --out runs/p1.json",
+        "python3 study.py 72"
+      ],
+      "guide": "guides/paired.md and templates/experiment.md",
+      "oral": "What finding from a fresh run would make you withdraw your main conclusion? Name the first test you would run."
+    }
+  }
+]

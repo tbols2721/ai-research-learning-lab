@@ -1,0 +1,237 @@
+{
+  "split": "validation",
+  "split_seed": 1729,
+  "steps": 150,
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "batch_size": 64,
+  "learning_rate": 0.003,
+  "smoke": false,
+  "symbols": 8,
+  "length": 4,
+  "width": 32,
+  "train_examples": 3072,
+  "eval_examples": 512,
+  "python": "3.12.16",
+  "torch": "2.16.0+cpu",
+  "device": "cpu",
+  "gpu": null,
+  "baselines": {
+    "uniform_loss_nats": 2.0794415416798357,
+    "uniform_token_accuracy": 0.125,
+    "uniform_exact": 0.000244140625,
+    "most_frequent_symbol": 3,
+    "constant_token_accuracy": 0.12353515625
+  },
+  "results": [
+    {
+      "seed": 11,
+      "context": "visible",
+      "history": [
+        {
+          "step": 1,
+          "train_batch_loss_nats": 2.250255823135376
+        },
+        {
+          "step": 75,
+          "train_batch_loss_nats": 0.01632637158036232
+        },
+        {
+          "step": 150,
+          "train_batch_loss_nats": 0.005433510988950729
+        }
+      ],
+      "loss_nats": 0.0053025283850729465,
+      "token_accuracy": 1.0,
+      "greedy_exact": 1.0,
+      "sample_target": [
+        0,
+        4,
+        3,
+        3
+      ],
+      "sample_generated": [
+        0,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "seed": 11,
+      "context": "hidden",
+      "history": [
+        {
+          "step": 1,
+          "train_batch_loss_nats": 2.256434202194214
+        },
+        {
+          "step": 75,
+          "train_batch_loss_nats": 2.0914864540100098
+        },
+        {
+          "step": 150,
+          "train_batch_loss_nats": 2.0781195163726807
+        }
+      ],
+      "loss_nats": 2.089310884475708,
+      "token_accuracy": 0.12255859375,
+      "greedy_exact": 0.001953125,
+      "sample_target": [
+        0,
+        4,
+        3,
+        3
+      ],
+      "sample_generated": [
+        7,
+        3,
+        6,
+        3
+      ]
+    },
+    {
+      "seed": 23,
+      "context": "visible",
+      "history": [
+        {
+          "step": 1,
+          "train_batch_loss_nats": 2.1883957386016846
+        },
+        {
+          "step": 75,
+          "train_batch_loss_nats": 0.017360424622893333
+        },
+        {
+          "step": 150,
+          "train_batch_loss_nats": 0.0052231792360544205
+        }
+      ],
+      "loss_nats": 0.005224891938269138,
+      "token_accuracy": 1.0,
+      "greedy_exact": 1.0,
+      "sample_target": [
+        0,
+        4,
+        3,
+        3
+      ],
+      "sample_generated": [
+        0,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "seed": 23,
+      "context": "hidden",
+      "history": [
+        {
+          "step": 1,
+          "train_batch_loss_nats": 2.200998067855835
+        },
+        {
+          "step": 75,
+          "train_batch_loss_nats": 2.073918104171753
+        },
+        {
+          "step": 150,
+          "train_batch_loss_nats": 2.0890464782714844
+        }
+      ],
+      "loss_nats": 2.092015504837036,
+      "token_accuracy": 0.11474609375,
+      "greedy_exact": 0.0,
+      "sample_target": [
+        0,
+        4,
+        3,
+        3
+      ],
+      "sample_generated": [
+        1,
+        7,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 37,
+      "context": "visible",
+      "history": [
+        {
+          "step": 1,
+          "train_batch_loss_nats": 2.2228729724884033
+        },
+        {
+          "step": 75,
+          "train_batch_loss_nats": 0.0179651640355587
+        },
+        {
+          "step": 150,
+          "train_batch_loss_nats": 0.00529076112434268
+        }
+      ],
+      "loss_nats": 0.005252616014331579,
+      "token_accuracy": 1.0,
+      "greedy_exact": 1.0,
+      "sample_target": [
+        0,
+        4,
+        3,
+        3
+      ],
+      "sample_generated": [
+        0,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "seed": 37,
+      "context": "hidden",
+      "history": [
+        {
+          "step": 1,
+          "train_batch_loss_nats": 2.2232842445373535
+        },
+        {
+          "step": 75,
+          "train_batch_loss_nats": 2.0803613662719727
+        },
+        {
+          "step": 150,
+          "train_batch_loss_nats": 2.083588123321533
+        }
+      ],
+      "loss_nats": 2.0893940925598145,
+      "token_accuracy": 0.1103515625,
+      "greedy_exact": 0.0,
+      "sample_target": [
+        0,
+        4,
+        3,
+        3
+      ],
+      "sample_generated": [
+        0,
+        4,
+        6,
+        2
+      ]
+    }
+  ],
+  "parameters": 9416,
+  "paired_token_accuracy_differences": [
+    0.87744140625,
+    0.88525390625,
+    0.8896484375
+  ],
+  "mean_difference": 0.8841145833333334,
+  "sample_sd_difference": 0.0061827538780021415
+}

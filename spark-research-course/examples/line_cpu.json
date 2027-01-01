@@ -1,0 +1,25 @@
+{
+  "data_seed": 17,
+  "split": "validation",
+  "examples": 300,
+  "max_gradient_error": 2.3994140008198883e-11,
+  "updates": 25,
+  "learning_rate": 0.3,
+  "slope_and_intercept": [
+    1.998003734587475,
+    1.006407727327131
+  ],
+  "closed_form": [
+    1.9980037345947128,
+    1.0064077274572039
+  ],
+  "constant_mse": 5.352239623138124,
+  "line_mse": 0.34389701437784426,
+  "mean_mse_reduction": 5.008342608760279,
+  "resamples": 100,
+  "bootstrap_seed": 43,
+  "percentile_95": [
+    4.626530561483146,
+    5.639867821444989
+  ]
+}

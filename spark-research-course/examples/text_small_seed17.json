@@ -1,0 +1,74 @@
+{
+  "size": "small",
+  "seed": 17,
+  "device": "cpu",
+  "torch": "2.16.0+cpu",
+  "gpu": null,
+  "steps": 150,
+  "parameters": 677248,
+  "context": 128,
+  "width": 128,
+  "layers": 3,
+  "batch": 8,
+  "bytes_scored_in_training": 153600,
+  "training_seconds": 7.080512831999954,
+  "peak_allocated_tensor_bytes": null,
+  "validation_bits_per_byte": {
+    "uniform": 8.0,
+    "train_unigram": 4.766755726404704,
+    "initial": 8.205151246890892,
+    "final": 4.070218807512117
+  },
+  "validation_windows": 32,
+  "validation_seed": 181,
+  "files": [
+    {
+      "document": "foundations",
+      "split": "train",
+      "bytes": 8282,
+      "sha256": "facedc0dd1c382406ca4ef25c3cecf6ad8ac678c5100bf51ea4b514d92101cfc"
+    },
+    {
+      "document": "regression",
+      "split": "train",
+      "bytes": 4697,
+      "sha256": "36e331995513b88c1508811c1804a8146f65d918592255f110749f2af30c5222"
+    },
+    {
+      "document": "mlp",
+      "split": "train",
+      "bytes": 7396,
+      "sha256": "641e7a7707aefc50df9cc5e34df6602cfa411f94c43f7a4518b43df943a7764f"
+    },
+    {
+      "document": "axpy",
+      "split": "train",
+      "bytes": 4810,
+      "sha256": "bea47e18b3d8c49d68f19321eeb37352b59374c22f28e5ff3e644caad301d1f1"
+    },
+    {
+      "document": "gpu_bench",
+      "split": "train",
+      "bytes": 6455,
+      "sha256": "c98367f5b36661dec82f953da82c6422f5b854a643442a444ed90661c9b7239a"
+    },
+    {
+      "document": "parallel",
+      "split": "train",
+      "bytes": 5104,
+      "sha256": "a9923e5d2e1af7b31248cfbad893613780c1d83d2944256e91998bb4c0e3f4b3"
+    },
+    {
+      "document": "cache",
+      "split": "validation",
+      "bytes": 3516,
+      "sha256": "96a14d6d163e2bda045ed5e94f713cbaf1e579fa4e3c1124ece10343a8023f51"
+    },
+    {
+      "document": "mini_lm",
+      "split": "validation",
+      "bytes": 5679,
+      "sha256": "46efd89b0cae6d40d9cc950c5fa886ebc1b970be1a6cc9baca626b26230cae47"
+    }
+  ]
+}
